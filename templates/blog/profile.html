@@ -1,0 +1,72 @@
+{% extends "blog/base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg p-4 rounded">
+                <h3 class="text-center mb-4">الملف الشخصي</h3>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        
+                        <label class="form-label">اسم المستخدم</label>
+                        <input type="text" name="username" class="form-control" value="{{ user.username }}" required>
+
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">البريد الإلكتروني</label>
+                        <input type="email" name="email" class="form-control" value="{{ user.email }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">كلمة المرور الجديدة</label>
+                        <input type="password" name="password" class="form-control" placeholder="اتركها فارغة إذا لا تريد التغيير">
+                    </div>
+    
+                    <div class="mb-3">
+                        <label class="form-label">الصورة الشخصية</label>
+                        <input type="file" name="avatar" class="form-control" id="avatarInput">
+                        <!-- معاينة الصورة -->
+                        <img id="avatarPreview" src="{% if profile.avatar %}{{ profile.avatar.url }}{% endif %}" 
+                            class="img-thumbnail mt-2" width="120">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">اللغة</label>
+                        <select name="language" class="form-select">
+                            <option value="ar" {% if profile_form.language == 'ar' %}selected{% endif %}>العربية</option>
+                            <option value="en" {% if profile_form.language == 'en' %}selected{% endif %}>English</option>
+                        </select>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input type="checkbox" class="form-check-input" name="dark_mode" id="dark_mode" {% if profile.dark_mode %}checked{% endif %}>
+                        <label class="form-check-label" for="dark_mode">الوضع الليلي</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">حفظ التغييرات</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript لمعاينة الصورة فور اختيارها -->
+<script>
+    const avatarInput = document.getElementById('avatarInput');
+    const avatarPreview = document.getElementById('avatarPreview');
+
+    avatarInput.addEventListener('change', function() {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.addEventListener('load', function() {
+                avatarPreview.setAttribute('src', this.result);
+            });
+            reader.readAsDataURL(file);
+        }
+    });
+</script>
+
+{% endblock %}

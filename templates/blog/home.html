@@ -1,0 +1,133 @@
+{% extends "blog/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-3">
+
+    <!-- 1. ترحيب بالمستخدم -->
+    <div class="mb-4 text-center">
+        <h2 class="fw-bold">مرحبًا بك في العالميه للتدريب التقني والمهني   👋</h2>
+        <p class="text-muted">اختر دورتك المفضلة وابدأ التعلم الآن</p>
+    </div>
+
+    <!-- 2. شريط البحث -->
+    <form method="GET" action="{% url 'home' %}" class="mb-5">
+        <div class="input-group ">
+                        <button right="100" width="120" class="btn btn-primary" type="submit">بحث 🔍</button>
+            <input type="text" name="q" class="form-control" placeholder="ابحث عن دورة أو قسم..." value="{{ request.GET.q }}">
+        </div>
+    </form>
+
+    <!-- 3. فلترة الدورات -->
+    <div class="mb-4 d-flex gap-2 flex-wrap">
+        <select class="form-select w-auto" name="category">
+            <option value="">كل الأقسام</option>
+            {% for cat in categories %}
+            <option value="{{ cat.id }}" {% if request.GET.category == cat.id|stringformat:"s" %}selected{% endif %}>{{ cat.name }}</option>
+            {% endfor %}
+        </select>
+
+        <select class="form-select w-auto" name="level">
+            <option value="">كل المستويات</option>
+            <option value="beginner">مبتدئ</option>
+            <option value="intermediate">متوسط</option>
+            <option value="advanced">متقدم</option>
+        </select>
+    </div>
+
+    <!-- 4. عرض الدورات المتاحة -->
+    <h4 class="mb-3">الدورات المتاحة</h4>
+    <div class="container mt-5">
+        <h2 class="mb-4">قائمة الدورات التدريبية</h2>
+    
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    
+        {% if courses %}
+            <div class="row">
+                {% for Course in courses %}
+                    <div class="col-md-4 mb-4">
+                        <div class="card">
+                            <img src="{{ Course.image.url }}" class="card-img-top" alt="{{ Course.title }}">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ Course.title }}</h5>
+                                <p class="card-text">{{ Course.description|truncatewords:20 }}</p>
+                                <a href="{{ Course.link }}" target="_blank" class="btn btn-primary mb-2">عرض الدورة</a>
+                                <br>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>لا توجد دورات حتى الآن.</p>
+        {% endif %}
+    </div>
+
+    <!-- 5. الدورات المفضلة -->
+    <h4 class="mt-5 mb-3">الدورات المفضلة</h4>
+    <div class="row g-4">
+        {% for Course in favorite_courses %}
+        <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="card h-100 shadow-sm text-center">
+                <div class="card-body">
+                    <h6 class="card-title">{{ Course.title }}</h6>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-muted">لم تحفظ أي دورات بعد.</p>
+        {% endfor %}
+    </div>
+
+    <!-- 6. اقتراحات ذكية -->
+    <h4 class="mt-5 mb-3">اقتراحات لك</h4>
+    <div class="row g-4">
+        {% for Course in recommended_courses %}
+        <div class="col-lg-4 col-md-6 col-sm-12">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">{{ Course.title }}</h5>
+                    <p class="card-text">{{ Course.description|truncatewords:15 }}</p>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-muted">لا توجد اقتراحات حالياً.</p>
+        {% endfor %}
+    </div>
+
+    <!-- 7. الأقسام أو الفئات 
+    <h4 class="mt-5 mb-3">الأقسام</h4>
+    <div class="d-flex gap-2 flex-wrap mb-5">
+        {% for cat in categories %}
+        <a href="{% url 'home' %}?category={{ cat.id }}" class="btn btn-outline-secondary">{{ cat.name }}</a>
+        {% endfor %}
+    </div>
+
+    <!-- 8. تنبيهات أو إشعارات 
+    <h4 class="mt-5 mb-3">الإشعارات</h4>
+    <ul class="list-group mb-5">
+        {% for notif in notifications %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            {{ notif.message }}
+            <small class="text-muted">{{ notif.date }}</small>
+        </li>
+        {% empty %}
+        <li class="list-group-item text-center text-muted">لا توجد إشعارات جديدة.</li>
+        {% endfor %}
+    </ul>
+
+    <!-- 9. روابط سريعة 
+    <h4 class="mt-5 mb-3">روابط سريعة</h4>
+    <div class="d-flex gap-2 flex-wrap mb-5">
+        <a href="{% url 'update_profile' %}" class="btn btn-outline-success">الإعدادات</a>
+        <a href="{% url 'support' %}" class="btn btn-outline-warning">الدعم الفني</a>
+    </div>--->
+
+</div>
+{% endblock %}

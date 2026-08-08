@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}تطبيقي{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <style>
+        /* الخلفية العامة */
+        body {
+            background-image: url("{% static 'images/background.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            font-family: Arial, sans-serif;
+        }
+
+        /* طبقة overlay لتوضيح النصوص */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.2);
+            z-index: -1;
+        }
+
+        /* الحفاظ على النصوص فوق overlay */
+        .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* حجم الشعار */
+        .navbar-brand img {
+            height: 80px; /* يمكن تغييره حسب حجم الشعار */
+        }
+        /*الوضع الليلي */
+        body.dark-mode {
+            background-color: #121212 !important;
+            color: #eee !important;
+        }
+        .card.dark-mode {
+            background-color: #1e1e1e !important;
+            color: #eee !important;
+        }
+        .navbar.dark-mode {
+            background-color: #1e1e1e !important;
+        }
+        .navbar{
+            background-color:#ffcc00;
+            color:white;
+        }
+    </style>
+</head>
+<body class="{% if request.user.is_authenticated and request.user.userprofile.dark_mode %}dark-mode{% endif %}">
+    <div class="overlay"></div> <!-- الطبقة الداكنة -->
+
+    <div class="center-page">
+        <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm {% if request.user.is_authenticated and request.user.userprofile.dark_mode %}dark-mode{% endif %}">
+            <div class="container">
+                <!-- شعار بدلاً من نص -->
+                <a class="navbar-brand" href="{% url 'home' %}">
+                    <img src="{% static 'images/ert.png' %}" alt="شعار تطبيقي">
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link me-3" href="{% url 'home' %}">الرئيسية</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'profile' %}">الملف الشخصي</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'course_list' %}"> </a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'add_course' %}">اضافة دورات</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'support_messages' %}">رسايل الدعم </a></li>
+
+                        <li class="nav-item"><a class="nav-link" href="{% url 'manage_users' %}">عرض المستخدمين</a></li>
+
+                        <li class="nav-item"><a class="nav-link" href="{% url 'update_profile' %}">⚙️ الإعدادات</a></li>
+
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container mt-4">
+            {% block content %}
+            {% endblock %}
+        </div>
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- سكربت Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- الوضع الليلي -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const darkModeCheckbox = document.querySelector('input[name="dark_mode"]');
+        if (darkModeCheckbox) {
+            darkModeCheckbox.addEventListener('change', function() {
+                this.form.submit(); // عند التغيير يحفظ في قاعدة البيانات
+            });
+        }
+    });
+    </script>
+</body>
+</html>

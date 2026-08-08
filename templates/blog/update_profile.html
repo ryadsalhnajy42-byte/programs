@@ -1,0 +1,143 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الإعدادات</title>
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body {
+    background-color: #f8f9fa;
+    font-family: "Tajawal", sans-serif;
+}
+.settings-card {
+    margin-bottom: 20px;
+}
+.settings-card h5 {
+    color: #444;
+}
+/* الوضع الليلي */
+body.dark-mode {
+    background-color: #121212;
+    color: #eee;
+}
+.card.dark-mode {
+    background-color: #1e1e1e;
+    color: #eee;
+}
+img.profile-avatar {
+    object-fit: cover;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 2px solid #ccc;
+}
+.center-box{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:10vh,
+}
+</style>
+</head>
+<body>
+<div class="container mt-4">
+    <h2 class="mb-4 text-center">الإعدادات</h2>
+
+    <!-- نموذج تحديث البيانات والصورة -->
+    <form method="POST"  enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- صورة البروفايل -->
+    <div class="center-box">
+        <div class="mb-3">
+            <!-- معاينة الصورة -->
+            <img id="avatarPreview" src="{% if profile.avatar %}{{ profile.avatar.url }}{% endif %}" 
+                class="img-thumbnail mt-2" width="120">
+        </div>
+    </div>
+
+        <!-- معلومات الحساب -->
+        <div class="card settings-card">
+            <div class="card-body">
+                <h5 class="card-title">معلومات الحساب</h5>
+
+                <div class="mb-3">
+                    <label class="form-label">الاسم</label>
+                    {{ user.username}}
+                    
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">البريد الإلكتروني</label>
+                    {{user.email}}
+                </div>
+        
+
+            </div>
+        </div>
+
+
+        <!-- إعدادات اللغة -->
+        <div class="card settings-card">
+            <div class="card-body">
+                <h5 class="card-title">إعدادات اللغة</h5>
+                {{ profile_form.language }}
+            </div>
+        </div>
+
+        <!-- الوضع الليلي -->
+        <div class="card settings-card">
+            <div class="card-body">
+                <h5 class="card-title">إعدادات التطبيق</h5>
+                <div class="form-check">
+                    {{ profile_form.dark_mode }}
+                    <label class="form-check-label" for="darkmode">الوضع الليلي</label>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <!-- الدعم والمساعدة -->
+    <div class="card settings-card">
+        <div class="card-body">
+            <h5 class="card-title">الدعم والمساعدة</h5>
+            <a href="/support" class="btn btn-outline-primary w-100 mb-2">التواصل مع الدعم الفني</a>
+            <a href="/feedback" class="btn btn-outline-secondary w-100">إرسال ملاحظات</a>
+        </div>
+    </div>
+
+    <!-- تسجيل الخروج -->
+    <div class="card settings-card">
+        <div class="card-body text-center">
+            <a href="{% url 'logout' %}" class="btn btn-danger w-100">تسجيل الخروج</a>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- تشغيل الوضع الليلي -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const darkModeCheckbox = document.querySelector('input[name="dark_mode"]');
+    if(darkModeCheckbox.checked){
+        document.body.classList.add('dark-mode');
+        document.querySelectorAll('.card').forEach(c => c.classList.add('dark-mode'));
+    }
+    darkModeCheckbox.addEventListener('change', function() {
+        document.body.classList.toggle('dark-mode');
+        document.querySelectorAll('.card').forEach(c => c.classList.toggle('dark-mode'));
+    });
+});
+</script>
+</body>
+</html>
+{% endblock %}

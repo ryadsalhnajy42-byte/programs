@@ -1,0 +1,27 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">رسائل الدعم الفني</h2>
+
+    {% if messages_list %}
+        <div class="list-group">
+            {% for msg in messages_list %}
+                <div class="list-group-item mb-2">
+                    <div class="d-flex justify-content-between">
+                        <h5>{{ msg.subject }}</h5>
+                        <span class="badge {% if msg.is_resolved %}bg-success{% else %}bg-warning text-dark{% endif %}">
+                            {% if msg.is_resolved %}تم الرد{% else %}قيد الانتظار{% endif %}
+                        </span>
+                    </div>
+                    <p class="mb-1">{{ msg.message }}</p>
+                    <small class="text-muted">تاريخ الإرسال: {{ msg.created_at|date:"Y-m-d H:i" }}</small>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-center">لا توجد رسائل حالياً.</p>
+    {% endif %}
+</div>
+{% endblock %}
